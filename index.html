@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эксперт Кадр — подбор персонала по всей России</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Эксперт Кадр — профессиональный подбор персонала по всей России. Массовый набор, вахтовый персонал, офисные вакансии. Более 2750 кандидатов. Работаем быстро и надёжно.">
+  <meta name="keywords" content="подбор персонала, кадровое агентство, работа, вакансии, вахта, массовый подбор, Эксперт Кадр, Уфа, Россия">
+  <meta name="author" content="Эксперт Кадр">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #fff8f3 0%, #ffe9d6 50%, #fff8f3 100%);
+      scroll-behavior: smooth;
+    }
+
+    /* Hero */
+    .hero video {
+      position: absolute;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      top: 0; left: 0; z-index: 0;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.6));
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; color: white; }
+
+    /* Navbar */
+    .navbar { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+
+    /* Button pulse */
+    .pulse-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pulse-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 120, 40, 0.4);
+    }
+    .pulse-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      animation: pulse 2s infinite;
+      background: rgba(255, 255, 255, 0.2);
+      opacity: 0;
+      z-index: 0;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Floating buttons */
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 1000;
+      animation: slideUp 1s ease-out;
+    }
+    .floating-buttons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+    .floating-buttons a:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 22px rgba(0,0,0,0.4);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(80px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800">
+
+  <!-- Навбар -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 w-full bg-transparent backdrop-blur-sm z-50">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center p-4">
+      <div class="flex items-center space-x-3">
+        <img src="logo.jpg" alt="Эксперт Кадр" class="w-14 h-14 rounded-full border-2 border-orange-500 bg-white/80 shadow-md">
+        <span class="text-2xl font-bold text-white drop-shadow">Эксперт Кадр</span>
+      </div>
+
+      <div class="hidden md:flex space-x-6 font-medium">
+        <a href="#about" class="text-white hover:text-orange-200">О компании</a>
+        <a href="#mission" class="text-white hover:text-orange-200">Миссия</a>
+        <a href="#vacancies" class="text-white hover:text-orange-200">Вакансии</a>
+        <a href="#process" class="text-white hover:text-orange-200">Процесс</a>
+        <a href="#contacts" class="text-white hover:text-orange-200">Контакты</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero relative h-[85vh] flex items-center justify-center text-center">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-logistics-warehouse-workers-9330/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content px-6">
+      <img src="logo.jpg" alt="Эксперт Кадр" class="w-32 h-32 mx-auto mb-6 rounded-full bg-white/90 p-3 shadow-xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4" data-aos="fade-up">Подбор персонала по всей России</h1>
+      <p class="text-lg mb-6 max-w-2xl mx-auto text-orange-100" data-aos="fade-up" data-aos-delay="200">
+        Профессиональный подбор кадров, массовый набор и вахтовый персонал
+      </p>
+      <a href="#contacts" class="pulse-btn bg-orange-600 text-white font-semibold px-8 py-3 rounded-full shadow hover:bg-orange-700 transition relative z-10" data-aos="fade-up" data-aos-delay="400">
+        Связаться с нами
+      </a>
+    </div>
+  </header>
+
+  <!-- О компании -->
+  <section id="about" class="py-20 bg-orange-50 text-center" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-6">О компании</h2>
+      <p class="text-gray-700 text-lg leading-relaxed mb-10">
+        Компания <strong>«Эксперт Кадр»</strong> — профессиональное кадровое агентство, работающее по всей России с 2015 года.  
+        Мы специализируемся на подборе квалифицированных сотрудников для производства, логистики, строительства, офисов и сферы услуг.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="text-4xl font-bold text-orange-600 mb-2">10+</h3>
+          <p class="text-gray-700">лет опыта работы</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="text-4xl font-bold text-orange-600 mb-2">2750+</h3>
+          <p class="text-gray-700">кандидатов в базе</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="text-4xl font-bold text-orange-600 mb-2">50+</h3>
+          <p class="text-gray-700">постоянных партнёров</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Миссия -->
+  <section id="mission" class="py-20 bg-white text-center" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-6">Наша миссия</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        Наша цель — <strong>обеспечить бизнес России квалифицированными кадрами</strong> быстро и надёжно.  
+        Мы создаём партнёрство между людьми и компаниями, обеспечивая стабильность, рост и развитие.
+      </p>
+    </div>
+  </section>
+
+  <!-- Вакансии -->
+  <section id="vacancies" class="py-20 bg-orange-50 text-center" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-10">С какими вакансиями мы работаем</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow"><div class="text-4xl mb-3">🏭</div><h3 class="text-xl font-semibold text-orange-700 mb-2">Производство</h3><p class="text-gray-600">Операторы, фасовщики, упаковщики, слесари.</p></div>
+        <div class="bg-white rounded-2xl p-6 shadow"><div class="text-4xl mb-3">🚚</div><h3 class="text-xl font-semibold text-orange-700 mb-2">Логистика и склады</h3><p class="text-gray-600">Грузчики, кладовщики, экспедиторы.</p></div>
+        <div class="bg-white rounded-2xl p-6 shadow"><div class="text-4xl mb-3">👷</div><h3 class="text-xl font-semibold text-orange-700 mb-2">Строительство и вахта</h3><p class="text-gray-600">Монтажники, сварщики, разнорабочие.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Процесс -->
+  <section id="process" class="py-20 bg-white text-center" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-10">Как происходит процесс трудоустройства</h2>
+      <div class="grid md:grid-cols-4 gap-8 text-left">
+        <div class="bg-orange-50 rounded-2xl p-6 shadow"><div class="text-3xl text-orange-600 mb-2">1️⃣</div><h3 class="font-semibold text-lg mb-2">Заявка</h3><p>Вы оставляете заявку на сайте или звоните <strong>8 800 250 23-50</strong>.</p></div>
+        <div class="bg-orange-50 rounded-2xl p-6 shadow"><div class="text-3xl text-orange-600 mb-2">2️⃣</div><h3 class="font-semibold text-lg mb-2">Мониторинг</h3><p>Проводим аудит, уточняем требования и детали вашего бизнеса.</p></div>
+        <div class="bg-orange-50 rounded-2xl p-6 shadow"><div class="text-3xl text-orange-600 mb-2">3️⃣</div><h3 class="font-semibold text-lg mb-2">Договор</h3><p>Составляем КП, согласуем условия и подписываем договор.</p></div>
+        <div class="bg-orange-50 rounded-2xl p-6 shadow"><div class="text-3xl text-orange-600 mb-2">4️⃣</div><h3 class="font-semibold text-lg mb-2">Работа</h3><p>Предоставляем персонал и контролируем качество на объекте.</p></div>
+      </div>
+
+      <div class="mt-12 bg-orange-100 rounded-2xl p-8 shadow-md">
+        <h3 class="text-2xl font-semibold text-orange-700 mb-4">Почему выбирают нас</h3>
+        <p>📋 <strong>Своя база резюме</strong> — более 2750 кандидатов.<br>👷‍♂️ <strong>Первые кандидаты за 3 дня</strong>.<br>🌍 <strong>Работаем по всей России</strong>.</p>
+      </div>
+
+      <div class="mt-12 text-center">
+        <h3 class="text-2xl font-bold text-orange-700 mb-4">Наш офис</h3>
+        <p class="text-gray-700 mb-6">г. Уфа, ул. Рихарда Зорге 15/1, офис 210<br>⏰ Ежедневно с 9:00 до 18:00</p>
+        <div class="overflow-hidden rounded-2xl shadow-lg border-4 border-orange-200">
+          <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AYUwYfw9lSEACQFtufXt0cHVkYQ%3D%3D&amp;source=constructor" width="100%" height="400" frameborder="0"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="py-20 bg-orange-50 text-center" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-10">Отзывы клиентов</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow"><p class="italic text-gray-600 mb-4">«Подобрали персонал на склад за два дня! Отличный сервис.»</p><p class="font-semibold text-orange-700">ООО "ЛогистикПро"</p></div>
+        <div class="bg-white p-6 rounded-2xl shadow"><p class="italic text-gray-600 mb-4">«Работаем три года — всегда вовремя и качественно!»</p><p class="font-semibold text-orange-700">ЗАО "ТехноПром"</p></div>
+        <div class="bg-white p-6 rounded-2xl shadow"><p class="italic text-gray-600 mb-4">«Нашли сварщиков под срочный заказ. Спасибо!»</p><p class="font-semibold text-orange-700">ООО "СтройСервис"</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-white text-center" data-aos="fade-up">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-orange-700 mb-8">Часто задаваемые вопросы</h2>
+      <div class="text-left space-y-6">
+        <details class="bg-orange-50 p-4 rounded-lg shadow cursor-pointer"><summary class="font-semibold text-orange-700">Сколько времени занимает подбор персонала?</summary><p class="mt-2 text-gray-600">Первые кандидаты — уже в течение 3-х дней.</p></details>
+        <details class="bg-orange-50 p-4 rounded-lg shadow cursor-pointer"><summary class="font-semibold text-orange-700">Работаете ли вы по регионам?</summary><p class="mt-2 text-gray-600">Да, мы работаем по всей России, включая вахтовый формат.</p></details>
+        <details class="bg-orange-50 p-4 rounded-lg shadow cursor-pointer"><summary class="font-semibold text-orange-700">Можно ли оформить договор онлайн?</summary><p class="mt-2 text-gray-600">Да, договор можно подписать дистанционно.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="py-20 px-6 max-w-4xl mx-auto text-center" data-aos="fade-up">
+    <h2 class="text-3xl font-bold text-orange-700 mb-6">Свяжитесь с нами</h2>
+    <p class="text-gray-700 mb-8">Оставьте заявку — наш специалист ответит в течение часа.</p>
+    <form class="grid gap-4 max-w-md mx-auto">
+      <input type="text" placeholder="Ваше имя" class="border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500" required />
+      <input type="email" placeholder="Email" class="border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500" required />
+      <textarea placeholder="Ваш запрос" class="border rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500" rows="4" required></textarea>
+      <button type="submit" class="pulse-btn bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700 transition">Отправить</button>
+    </form>
+  </section>
+
+  <!-- Floating buttons -->
+  <div class="floating-buttons">
+    <a href="https://t.me/expertkadr" target="_blank" style="background-color:#26A5E4;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" class="w-7 h-7"></a>
+    <a href="https://vk.com/expertkadr" target="_blank" style="background-color:#0077FF;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/vk.svg" class="w-7 h-7"></a>
+    <a href="tel:+79279386829" style="background-color:#FFA200;"><svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-7 h-7"><path d="M6.62 10.79a15.478 15.478 0 006.59 6.59l1.82-1.82a1 1 0 011.05-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V21a1 1 0 01-1 1C10.07 22 2 13.93 2 3a1 1 0 011-1h3.11a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.05l-1.82 1.82z"/></svg></a>
+<div class="floating-buttons">
+  <a href="https://t.me/expertkadr" target="_blank" style="background-color:#26A5E4;">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" class="w-7 h-7">
+  </a>
+  <a href="https://vk.com/expertkadr" target="_blank" style="background-color:#0077FF;">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/vk.svg" class="w-7 h-7">
+  </a>
+  <a href="https://wa.me/79279386829" target="_blank" style="background-color:#25D366;">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" class="w-7 h-7">
+  </a>
+  <a href="tel:+79279386829" style="background-color:#FFA200;">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-7 h-7">
+      <path d="M6.62 10.79a15.478 15.478 0 006.59 6.59l1.82-1.82a1 1 0 011.05-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V21a1 1 0 01-1 1C10.07 22 2 13.93 2 3a1 1 0 011-1h3.11a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.05l-1.82 1.82z"/>
+    </svg>
+  </a>
+</div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add("bg-orange-600", "shadow-lg");
+        navbar.classList.remove("bg-transparent");
+      } else {
+        navbar.classList.remove("bg-orange-600", "shadow-lg");
+        navbar.classList.add("bg-transparent");
+      }
+    });
+  </script>
+</body>
+</html>
